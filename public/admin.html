@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Admin Login</h2>
+    <form action="/admin/login" method="post">
+        <input name="username" placeholder="username">
+        <input type="password" name="password" placeholder="password">
+        <button>Login</button>
+    </form>
+    <h2>Feebacks</h2>
+    <ul id="list"></ul>
+    <script>
+        fetch("/admin/data")
+        .then(r=>r.json())
+        .then(data =>{
+            let list = document.getElementById("list")
+            data.forEach(f=>{
+                let li = document.createElement("li")
+                li.innerHTML = `
+                ${f.name} - ${f.message}
+                <button onclick="deleteById('${f._id}')"></button>
+                `
+                list.appendChild(li)
+            })
+        })
+
+        function deleteById(id){
+            fetch('/admin/delete/'+id , {
+                method:"DELETE"
+            }).then(()=>location.reload())
+        }
+    </script>
+</body>
+</html>
